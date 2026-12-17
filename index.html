@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uniwersitetdäki başdan geçirmeler</title>
+<style>
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  color:white;
+  text-align:center;
+  background:linear-gradient(135deg,#101c40,#263f79,#512b75);
+  min-height:100vh;
+  padding:20px;
+}
+.game {
+  max-width:650px;
+  margin:25px auto;
+  padding:25px;
+  background:#ffffff16;
+  border:1px solid #ffffff35;
+  border-radius:22px;
+  box-shadow:0 10px 40px #0007;
+}
+h1 {color:#ffd76a;}
+h2 {color:#80eaff;}
+.info {
+  display:flex;
+  justify-content:space-around;
+  gap:10px;
+  flex-wrap:wrap;
+  background:#0004;
+  border-radius:12px;
+  padding:12px;
+  margin:18px 0;
+}
+#story {
+  font-size:18px;
+  line-height:1.7;
+  min-height:120px;
+  padding:15px;
+}
+button {
+  display:block;
+  width:100%;
+  margin:12px 0;
+  padding:15px;
+  border:0;
+  border-radius:12px;
+  background:linear-gradient(90deg,#ffd76a,#ff9e55);
+  color:#172344;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.2s;
+}
+button:hover {
+  transform:scale(1.03);
+  background:#fff0a5;
+}
+#choices {margin-top:15px;}
+.small {color:#c9d7ff;font-size:13px;}
+</style>
+</head>
+<body>
+
+<div class="game">
+  <h1>🎓 UNIWERISTETDÄKI BAŞDAN GEÇIRMELER</h1>
+  <h2>Halkara senagatçylar we telekeçiler uniwersiteti</h2>
+
+  <div class="info">
+    <span>👨‍🎓 Annamuhammet</span>
+    <span>⭐ Utuk: <b id="score">0</b></span>
+    <span>📚 Dereje: <b id="level">1</b></span>
+  </div>
+
+  <div id="story">
+    Salam, Annamuhammet! Seni täze okuw ýylynyň başdan geçirmeleri garaşýar.
+    Uniwersitetde seni gyzykly wakalar, mugallymlar we garaşylmadyk synaglar garşylar!
+    Taýýar bolsaň, başlaly!
+  </div>
+
+  <div id="choices">
+    <button onclick="startGame()">🚀 Oýna başla!</button>
+  </div>
+
+  <p class="small">Ýörite Annamuhammet Seýitniýazow üçin döredildi ❤️</p>
+</div>
+
+<script>
+let score = 0;
+let level = 1;
+let step = 0;
+
+const story = document.getElementById("story");
+const choices = document.getElementById("choices");
+
+function update() {
+  document.getElementById("score").innerText = score;
+  document.getElementById("level").innerText = level;
+}
+
+function show(text, options) {
+  story.innerHTML = text;
+  choices.innerHTML = "";
+  options.forEach(option => {
+    let btn = document.createElement("button");
+    btn.innerText = option.text;
+    btn.onclick = option.action;
+    choices.appendChild(btn);
+  });
+}
+
+function startGame() {
+  score = 0;
+  level = 1;
+  step = 0;
+  update();
+
+  show(
+    "🌞 Ir bilen uniwersitete geldiň. Birden kuratoryň Röwşen Myratgulyýew öňüňden çykdy. <br><br>Ol senden soraýar: <b>«Annamuhammet, şu gün sapaga taýýarmy?»</b>",
+    [
+      {text:"😎 Elbetde, mugallym! Hemme zada taýýar!",action:()=>next(10)},
+      {text:"😂 Mugallym, ilki bir çaý içip alaýyn!",action:()=>next(5)},
+      {text:"🏃 Sapaga giç galýan, ylgap gidýärin!",action:()=>next(7)}
+    ]
+  );
+}
+
+function next(points) {
+  score += points;
+  step++;
+  update();
+
+  if(step===1) {
+    show(
+      "👨‍🏫 Kurator ýylgyrýar: «Gowy, Annamuhammet! Ýöne häzir dekan Myrat Hudaýberdiýew seni çagyrýar». <br><br>Sen dekanyň otagyna baranyňda, ol saňa ýüzlenýär: <b>«Uniwersitetimiziň iň işjeň talyby bolmak isleýärsiňmi?»</b>",
+      [
+        {text:"🏆 Elbetde! Men başararyn!",action:()=>next(15)},
+        {text:"😅 Ilki synagdan geçirip görüň!",action:()=>next(10)},
+        {text:"😂 Men eýýäm meşhur talyp ahyryn!",action:()=>next(5)}
+      ]
+    );
+  }
+
+  else if(step===2) {
+    show(
+      "📚 Dekan saňa bir tabşyryk berýär: «Üç sany mugallymyň sapagyna gatnaşyp, hemmesinden gowy baha almaly!» <br><br>Biraz kyn, ýöne sen başararsyň. Ilkinji sapak başlaýar.",
+      [
+        {text:"✍️ Sapagy üns bilen diňleýärin",action:()=>next(15)},
+        {text:"📱 Telefon bilen oýnaýaryn",action:()=>next(-5)},
+        {text:"🙋 Mugallyma köp sorag berýärin",action:()=>next(12)}
+      ]
+    );
+  }
+
+  else if(step===3) {
+    show(
+      "😂 Arakesmede dostlaryň seniň ýanyňa gelýär. Olar: «Annamuhammet, şu gün uniwersitetde iň güýçli talyp kim?» diýip soraýarlar.",
+      [
+        {text:"😎 Elbetde, men!",action:()=>next(10)},
+        {text:"🤝 Hemmämiz güýçli talyplar!",action:()=>next(15)},
+        {text:"🍕 Ilki naharhana gideliň!",action:()=>next(5)}
+      ]
+    );
+  }
+
+  else if(step===4) {
+    show(
+      "🎓 Birden Röwşen Myratgulyýew ýene öňüňden çykýar. «Annamuhammet, dekana hasabat bermeli. Şu gün nähili üstünlik gazandyň?»",
+      [
+        {text:"📖 Ähli sapaklara gatnaşdym!",action:()=>next(15)},
+        {text:"😂 Mugallymlaryň hemmesi meni tanaýar!",action:()=>next(10)},
+        {text:"🏃 Biraz dynç aldym, ertir has gowy işlärin!",action:()=>next(5)}
+      ]
+    );
+  }
+
+  else if(step===5) {
+    show(
+      "👑 Uly gün geldi! Dekan Myrat Hudaýberdiýew seniň öňüňde dur. Ol şeýle diýýär: <br><br>«Annamuhammet Seýitniýazow, sen şu gün özüňi görkezdiň! Indi soňky synagyň: uniwersitet üçin iň gowy pikiriň näme?»",
+      [
+        {text:"💡 Täze talyp taslamasyny döretmek!",action:()=>finish(20)},
+        {text:"🌍 Halkara hyzmatdaşlygy ösdürmek!",action:()=>finish(25)},
+        {text:"🎉 Talyplar üçin uly baýramçylyk geçirmek!",action:()=>finish(15)}
+      ]
+    );
+  }
+}
+
+function finish(points) {
+  score += points;
+  level++;
+  update();
+
+  let result = score >= 85
+    ? "🏆 SEN UNIWERISTETIŇ ÝYLDYZY! Dekan saňa uly minnetdarlyk bildirýär!"
+    : score >= 60
+    ? "🥇 GUTLARYS! Sen iň işjeň talyplaryň biri bolduň!"
+    : "🎓 Gowy synanyşyk! Indiki gezek has uly üstünlik gazanarsyň!";
+
+  show(
+    "🎊 OÝUN TAMAMLANDY! <br><br>" +
+    "<b>Annamuhammet Seýitniýazow</b><br>" +
+    "Dekan: Myrat Hudaýberdiýew<br>" +
+    "Kurator: Röwşen Myratgulyýew<br><br>" +
+    result + "<br><br>" +
+    "⭐ Jemi utugyň: <b>" + score + "</b><br><br>" +
+    "Halkara senagatçylar we telekeçiler uniwersitetinde seni ýene garaşýarys!",
+    [
+     
